@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "lanes": {
+    "unit": {
+      "image": "py311",
+      "deps": {
+        "pip_lock": "requirements-ci.txt"
+      },
+      "cores": 2,
+      "mem_gb": 4,
+      "wall_s": 900,
+      "count": "junit",
+      "default": true
+    }
+  },
+  "checks": [
+    {
+      "context": "unit tests",
+      "kind": "ovf",
+      "argv": [
+        "ovf-ci-job",
+        "--cmd",
+        "--grid-lane",
+        "unit",
+        "--name",
+        "{name}",
+        "--sha",
+        "{sha}",
+        "--repo",
+        "{repo_dir}",
+        "--submit-timeout",
+        "1500",
+        "--",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "-p",
+        "no:cacheprovider",
+        "tests/unit",
+        "@.grid/known-failing.args"
+      ],
+      "evidence": "tests",
+      "tests_min": 380,
+      "tests_max": 900,
+      "timeout_s": 3600,
+      "on": [
+        "pull_request",
+        "push"
+      ]
+    }
+  ]
+}
