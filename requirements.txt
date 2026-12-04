@@ -2,6 +2,8 @@
 httpx[http2]>=0.25.0  # HTTP/2 support enabled
 python-dotenv>=1.0.0
 fastmcp>=0.2.0
+# src/mcp/tools.py uses mcp.server.fastmcp, which mcp 2.x removed (renamed MCPServer).
+mcp>=1.0,<2
 python-dateutil>=2.8.2
 pydantic>=2.0.0
 

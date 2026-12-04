@@ -5,9 +5,11 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+# Our own runner on t2 (fleet#7531: no saxyguy81 workflow uses GitHub-hosted runners).
 jobs:
   coverage-badge:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, deploy]
+    timeout-minutes: 60
     
     steps:
     - uses: actions/checkout@v4
