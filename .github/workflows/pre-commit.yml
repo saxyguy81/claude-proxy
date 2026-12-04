@@ -85,11 +85,9 @@ jobs:
         # Basic security checks
         echo "🔒 Running basic security checks..."
         
-        # Check for common security issues
-        if grep -r "password\s*=" src/ || \
-           grep -r "secret\s*=" src/ || \
-           grep -r "token\s*=" src/ || \
-           grep -r "api_key\s*=" src/; then
+        # Check for hardcoded credentials: one of these names assigned a string literal.
+        # (The old bare `api_key\s*=` pattern also matched `self.api_key = api_key or os.getenv(...)`.)
+        if grep -rnE "(password|secret|token|api_key)\s*=\s*['\"][^'\"]+['\"]" src/; then
           echo "❌ Potential hardcoded credentials found!"
           exit 1
         fi
