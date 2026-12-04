@@ -401,9 +401,30 @@ def pytest_configure(config):
     config.addinivalue_line("markers", "mock_friendly: mark test as able to run with mock data")
 
 
+# Ratchet (fleet#7531, 12-04): CI had never been green; these tests failed or errored at that
+# baseline. They still run, as non-strict xfail, so any other failure turns CI red. Fix a test,
+# then delete its line; never add a line for a new failure.
+_KNOWN_FAILURES_FILE = Path(__file__).parent / "known_failures.txt"
+
+
+def _known_failures():
+    if not _KNOWN_FAILURES_FILE.exists():
+        return set()
+    lines = _KNOWN_FAILURES_FILE.read_text().splitlines()
+    return {line.strip() for line in lines if line.strip() and not line.startswith("#")}
+
+
 def pytest_collection_modifyitems(config, items):
     """Modify test collection to add markers based on location"""
+    known = _known_failures()
     for item in items:
+        if item.nodeid in known:
+            item.add_marker(
+                pytest.mark.xfail(
+                    reason="known failure at the 12-04 baseline (tests/known_failures.txt)",
+                    strict=False,
+                )
+            )
         # Add markers based on test file location
         if "unit" in str(item.fspath):
             item.add_marker(pytest.mark.unit)

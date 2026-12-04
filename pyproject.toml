@@ -1,0 +1,3 @@
+[tool.pytest.ini_options]
+# Tests import the app as `src.*`; bare `pytest` (as CI runs it) needs the repo root on sys.path.
+pythonpath = ["."]
