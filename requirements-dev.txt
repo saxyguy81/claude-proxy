@@ -6,3 +6,5 @@
 # Essential Development Tools
 pytest-xdist>=3.3.0
 coverage>=7.2.0
+# tests/integration/test_maximum_coverage_integration.py imports aiohttp
+aiohttp>=3.8.0

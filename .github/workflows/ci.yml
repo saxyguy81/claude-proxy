@@ -9,10 +9,12 @@ on:
 env:
   PYTHON_VERSION: '3.11'
 
+# Our own runner on t2 (fleet#7531: no saxyguy81 workflow uses GitHub-hosted runners).
 jobs:
   test:
     name: Tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, deploy]
+    timeout-minutes: 60
     
     steps:
     - uses: actions/checkout@v4
@@ -33,7 +35,8 @@ jobs:
 
   docker:
     name: Docker Build
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, deploy]
+    timeout-minutes: 60
     needs: [test]
     
     steps:
